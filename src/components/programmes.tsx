@@ -1,0 +1,81 @@
+import { Reveal } from "./reveal";
+
+const programmes = [
+  {
+    name: "BBA + GDBA",
+    duration: "3 Years",
+    highlights: [
+      "HR / Finance / Entrepreneurship / IB (Transportation & Logistics) / IT — specialisation pathways",
+      "Eligibility: 10+2 (min. 50%)",
+      "Selection: qualifying exam performance, English essay, and interview",
+    ],
+  },
+  {
+    name: "MBA + PGPM",
+    duration: "2 Years",
+    highlights: [
+      "HR / Finance / Entrepreneurship / IB (Transportation & Logistics) / IT (Production & Operations Management)",
+      "Eligibility: Graduation (min. 50%) with Class XII (min. 50%)",
+      "Selection: qualifying exam performance, English essay, and interview",
+    ],
+  },
+];
+
+export function Programmes() {
+  return (
+    <section
+      id="programs"
+      className="border-b border-brand/10 bg-gradient-to-b from-background to-surface py-14 sm:py-16"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Reveal>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">
+            Programmes offered
+          </p>
+          <h2 className="mt-3 text-2xl font-bold text-brand sm:text-3xl">
+            Choose the pathway that matches your career ambition
+          </h2>
+          <p className="mt-3 max-w-3xl text-base text-muted sm:text-lg">
+            Admissions are open for the upcoming academic cycle. Our team can help
+            you understand eligibility, scholarships (including up to{" "}
+            <strong className="text-brand">100% scholarship</strong> opportunities
+            for deserving candidates), and documentation.
+          </p>
+        </Reveal>
+
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          {programmes.map((p, i) => (
+            <Reveal key={p.name} delay={0.08 * i}>
+              <article className="flex h-full flex-col rounded-2xl border border-brand/10 bg-surface p-6 shadow-sm ring-1 ring-brand/5">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="text-xl font-bold text-brand sm:text-2xl">
+                    {p.name}
+                  </h3>
+                  <span className="rounded-full bg-accent/35 px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand">
+                    {p.duration}
+                  </span>
+                </div>
+                <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted sm:text-base">
+                  {p.highlights.map((line) => (
+                    <li key={line} className="flex gap-2">
+                      <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-accent" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6">
+                  <a
+                    href="#apply"
+                    className="inline-flex w-full items-center justify-center rounded-full bg-brand px-4 py-3 text-sm font-bold uppercase tracking-wide text-surface transition hover:bg-brand-soft sm:w-auto"
+                  >
+                    Enquire now
+                  </a>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
