@@ -47,7 +47,7 @@ export function Recruiters() {
   return (
     <section
       id="recruiters"
-      className="border-b border-brand/10 bg-gradient-to-b from-background to-surface py-14 sm:py-16"
+      className="border-b border-brand/[0.08] bg-gradient-to-b from-background via-mist/35 to-mist/60 py-14 sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>

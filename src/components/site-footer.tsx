@@ -4,7 +4,7 @@ export function SiteFooter() {
   return (
     <footer
       id="contact"
-      className="border-t border-brand/10 bg-brand py-12 text-surface sm:py-14"
+      className="border-t border-brand/20 bg-brand py-12 text-surface sm:py-14"
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr]">
         <div>
@@ -23,7 +23,7 @@ export function SiteFooter() {
               Call: +91 92053 16560
             </a>
             <a
-              className="rounded-full bg-accent px-4 py-2 font-extrabold text-brand shadow-sm transition hover:bg-accent-deep"
+              className="btn-accent px-4 py-2 text-sm"
               href="#apply"
             >
               Apply / Enquiry
@@ -95,13 +95,7 @@ export function SiteFooter() {
       <div className="mx-auto mt-10 max-w-6xl border-t border-surface/15 px-4 pt-6 text-xs text-surface/70 sm:px-6 sm:text-sm">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Amity Global Business School Pune. All rights reserved.</p>
-          <p className="text-surface/70">
-            Built for enquiries:{" "}
-            <Link className="underline hover:text-surface" href="#apply">
-              submit the form
-            </Link>
-            .
-          </p>
+          
         </div>
       </div>
     </footer>

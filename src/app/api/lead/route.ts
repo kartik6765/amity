@@ -5,7 +5,7 @@ const leadSchema = z.object({
   name: z.string().trim().min(1).max(120),
   mobile: z.string().trim().min(8).max(20),
   email: z.string().trim().email().max(160),
-  program: z.enum(["GDBA + BBA (3 Years)", "PGPM + MBA (2 Years)"]),
+  program: z.enum(["GPBA + BBA (3 Years)", "PGPM + MBA (2 Years)"]),
   middleName: z.string().optional(),
 });
 

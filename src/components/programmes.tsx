@@ -2,13 +2,14 @@ import { Reveal } from "./reveal";
 
 const programmes = [
   {
-    name: "BBA + GDBA",
+    name: "BBA + GPBA",
     duration: "3 Years",
     highlights: [
       "HR / Finance / Entrepreneurship / IB (Transportation & Logistics) / IT — specialisation pathways",
       "Eligibility: 10+2 (min. 50%)",
       "Selection: qualifying exam performance, English essay, and interview",
     ],
+    id: "bba-gpba",
   },
   {
     name: "MBA + PGPM",
@@ -18,6 +19,7 @@ const programmes = [
       "Eligibility: Graduation (min. 50%) with Class XII (min. 50%)",
       "Selection: qualifying exam performance, English essay, and interview",
     ],
+    id: "mba-pgpm",
   },
 ];
 
@@ -25,7 +27,7 @@ export function Programmes() {
   return (
     <section
       id="programs"
-      className="border-b border-brand/10 bg-gradient-to-b from-background to-surface py-14 sm:py-16"
+      className="border-b border-brand/[0.08] bg-gradient-to-b from-mist via-surface to-background py-14 sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
@@ -46,7 +48,10 @@ export function Programmes() {
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           {programmes.map((p, i) => (
             <Reveal key={p.name} delay={0.08 * i}>
-              <article className="flex h-full flex-col rounded-2xl border border-brand/10 bg-surface p-6 shadow-sm ring-1 ring-brand/5">
+              <article
+                id={p.id}
+                className="flex h-full flex-col rounded-2xl border border-brand/10 bg-surface p-6 shadow-sm ring-1 ring-brand/5 scroll-mt-24"
+              >
                 <div className="flex items-baseline justify-between gap-3">
                   <h3 className="text-xl font-bold text-brand sm:text-2xl">
                     {p.name}
@@ -66,7 +71,7 @@ export function Programmes() {
                 <div className="mt-6">
                   <a
                     href="#apply"
-                    className="inline-flex w-full items-center justify-center rounded-full bg-brand px-4 py-3 text-sm font-bold uppercase tracking-wide text-surface transition hover:bg-brand-soft sm:w-auto"
+                    className="btn-primary inline-flex w-full items-center justify-center px-4 py-3 text-sm sm:w-auto"
                   >
                     Enquire now
                   </a>

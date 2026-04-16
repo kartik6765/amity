@@ -80,7 +80,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className="h-full scroll-smooth antialiased">
+    <html lang="en-IN" className="h-full scroll-smooth">
       <head>
         <script
           type="application/ld+json"
@@ -89,7 +89,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col text-brand">
+      <body
+        className="flex min-h-full flex-col text-brand antialiased"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>

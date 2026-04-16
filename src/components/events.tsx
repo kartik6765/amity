@@ -8,7 +8,10 @@ const eventImages = [
 
 export function Events() {
   return (
-    <section id="events" className="bg-gradient-to-b from-background to-accent/15 py-14 sm:py-16">
+    <section
+      id="events"
+      className="border-b border-brand/[0.08] bg-gradient-to-b from-background via-mist/25 to-accent/12 py-14 sm:py-16"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">

@@ -49,23 +49,20 @@ export function IndustryVisits() {
   return (
     <section
       id="visits"
-      className="border-b border-brand/10 bg-gradient-to-b from-background via-surface to-background py-14 sm:py-16"
+      className="border-b border-brand/[0.08] bg-gradient-to-b from-surface via-mist/40 to-background py-14 sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">
-              Industry visits
-            </p>
+            
             <h2 className="mt-3 text-2xl font-bold leading-tight text-brand sm:text-3xl">
-              Beyond the classroom —{" "}
-              <span className="text-brand-soft">hands-on industry exposure</span>
+            Industry Visits
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+            {/* <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
               Curated visits connect theory with practice: campuses, plants, ports,
               and institutions where decisions are made, teams collaborate, and
               safety and professionalism matter every day.
-            </p>
+            </p> */}
           </div>
         </Reveal>
 
@@ -85,11 +82,11 @@ export function IndustryVisits() {
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand/35 via-transparent to-transparent opacity-80"
                     aria-hidden
                   />
-                  <div className="absolute left-3 top-3 rounded-full bg-accent/90 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-brand shadow-sm sm:left-4 sm:top-4 sm:text-[11px]">
+                  {/* <div className="absolute left-3 top-3 rounded-full bg-accent/90 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-brand shadow-sm sm:left-4 sm:top-4 sm:text-[11px]">
                     Visit
-                  </div>
+                  </div> */}
                 </div>
-                <figcaption className="flex flex-1 flex-col border-t border-brand/10 bg-gradient-to-b from-background/90 to-surface px-4 py-4 sm:px-5 sm:py-4">
+                {/* <figcaption className="flex flex-1 flex-col border-t border-brand/10 bg-gradient-to-b from-background/90 to-surface px-4 py-4 sm:px-5 sm:py-4">
                   <span
                     className="mb-2 h-0.5 w-10 rounded-full bg-accent"
                     aria-hidden
@@ -98,7 +95,7 @@ export function IndustryVisits() {
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted sm:text-[0.9375rem]">
                     {v.caption}
                   </p>
-                </figcaption>
+                </figcaption> */}
               </figure>
             </Reveal>
           ))}
