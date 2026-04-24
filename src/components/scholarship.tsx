@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Reveal } from "./reveal";
 
 export function Scholarship() {
@@ -6,7 +7,7 @@ export function Scholarship() {
       id="scholarship"
       className="border-b border-brand/[0.08] bg-gradient-to-b from-background via-mist/25 to-surface py-14 sm:py-16"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="page-container">
         <Reveal>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">
             Scholarship
@@ -20,19 +21,23 @@ export function Scholarship() {
             team will help you understand eligibility, documents required, and the
             next steps to apply.
           </p>
+         
         </Reveal>
-
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch">
+        <div className="mt-10 flex flex-wrap items-center gap-3">
+          <span className="animate-shimmer inline-flex items-center rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-brand shadow-sm sm:text-sm">
+            Up to 100% Scholarship
+          </span>
+          <Link
+            href="/scholarship/"
+            className="inline-flex items-center rounded-full border border-brand/10 bg-background px-4 py-2 text-xs font-bold uppercase tracking-wide text-brand/80 transition hover:border-brand/20 hover:text-brand sm:text-sm"
+          >
+            Know more
+          </Link>
+        </div>
+        {/* <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch">
           <Reveal delay={0.06}>
             <div className="h-full rounded-2xl border border-brand/10 bg-surface p-6 shadow-sm ring-1 ring-brand/[0.04] sm:p-7">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="animate-shimmer inline-flex items-center rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-brand shadow-sm sm:text-sm">
-                  Up to 100% Scholarship
-                </span>
-                <span className="inline-flex items-center rounded-full border border-brand/10 bg-background px-4 py-2 text-xs font-bold uppercase tracking-wide text-brand/80 sm:text-sm">
-                  Limited seats
-                </span>
-              </div>
+              
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 {[
@@ -104,7 +109,7 @@ export function Scholarship() {
               </div>
             </div>
           </Reveal>
-        </div>
+        </div> */}
       </div>
     </section>
   );

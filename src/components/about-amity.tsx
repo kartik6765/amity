@@ -1,55 +1,32 @@
 import { Reveal } from "./reveal";
 
-function IconMba40({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden
-    >
-      <circle cx="24" cy="24" r="22" fill="currentColor" opacity="0.12" />
-      <path
-        d="M24 10v4M24 34v4M10 24h4M34 24h4"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <circle
-        cx="24"
-        cy="24"
-        r="9"
-        stroke="currentColor"
-        strokeWidth="2"
-        fill="none"
-      />
-      <circle cx="24" cy="24" r="3" fill="currentColor" />
-      <path
-        d="M33 15c2 2 3 4.5 3 7"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <rect x="34" y="11" width="5" height="6" rx="1" fill="currentColor" />
-      <circle cx="36.5" cy="13" r="0.8" fill="#ffffff" />
-    </svg>
-  );
-}
-
-function IconOutcome({ className }: { className?: string }) {
+function IconFaculty({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
       <circle cx="24" cy="24" r="22" fill="currentColor" opacity="0.12" />
       <path
-        d="M14 28l6-6 4 4 10-10"
+        d="M18 30c0-3 2.5-5 6-5s6 2 6 5M15 18c0-2 1.5-3.5 3.5-3.5S22 16 22 18M26 18c0-2 1.5-3.5 3.5-3.5S33 16 33 18"
         stroke="currentColor"
-        strokeWidth="2.2"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M24 8v4M24 8l2.5 2M24 8l-2.5 2"
+        stroke="currentColor"
+        strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+    </svg>
+  );
+}
+
+function IconFlexibleCredit({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
+      <circle cx="24" cy="24" r="22" fill="currentColor" opacity="0.12" />
       <path
-        d="M30 16h6v6"
+        d="M10 24h28M14 20l-4 4 4 4M34 28l4-4-4-4"
         stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
@@ -59,7 +36,7 @@ function IconOutcome({ className }: { className?: string }) {
   );
 }
 
-function IconGlobe({ className }: { className?: string }) {
+function IconGlobeExposure({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
       <circle cx="24" cy="24" r="22" fill="currentColor" opacity="0.12" />
@@ -69,56 +46,116 @@ function IconGlobe({ className }: { className?: string }) {
         stroke="currentColor"
         strokeWidth="1.6"
       />
+      <ellipse cx="24" cy="24" rx="14" ry="5" stroke="currentColor" strokeWidth="1.2" opacity="0.5" />
     </svg>
   );
 }
 
-function IconResearch({ className }: { className?: string }) {
+function IconCareerCounsel({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
       <circle cx="24" cy="24" r="22" fill="currentColor" opacity="0.12" />
       <path
-        d="M18 30l4-12 4 5 6-11"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="18" cy="30" r="2" fill="currentColor" />
-    </svg>
-  );
-}
-
-function IconIndustry({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
-      <circle cx="24" cy="24" r="22" fill="currentColor" opacity="0.12" />
-      <path
-        d="M16 32V20h6v12M22 32V16h10v16M32 32V22h6v10"
+        d="M24 14c-3 0-5 2-5 5v8h10v-8c0-3-2-5-5-5Z"
         stroke="currentColor"
         strokeWidth="2"
         strokeLinejoin="round"
       />
-      <path d="M14 32h22" stroke="currentColor" strokeWidth="2" />
-    </svg>
-  );
-}
-
-function IconCareer({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
-      <circle cx="24" cy="24" r="22" fill="currentColor" opacity="0.12" />
       <path
-        d="M16 30c3-6 13-6 16 0"
+        d="M16 34c2-4 5.5-6 8-6s6 2 8 6"
         stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
       />
-      <circle cx="24" cy="18" r="4" stroke="currentColor" strokeWidth="2" />
-      <path
-        d="M18 34h12"
+    </svg>
+  );
+}
+
+function IconExperiential({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
+      <circle cx="24" cy="24" r="22" fill="currentColor" opacity="0.12" />
+      <rect
+        x="14"
+        y="16"
+        width="20"
+        height="18"
+        rx="2"
         stroke="currentColor"
         strokeWidth="2"
+      />
+      <path
+        d="M18 22h8M18 26h12M18 30h6"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <circle cx="32" cy="20" r="3" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function IconIndustrySpeaker({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
+      <circle cx="24" cy="24" r="22" fill="currentColor" opacity="0.12" />
+      <path
+        d="M18 30V20h12v10M18 20l6-4 6 4"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <circle cx="24" cy="14" r="3" stroke="currentColor" strokeWidth="2" />
+      <path d="M14 34h20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function IconIncubator({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
+      <circle cx="24" cy="24" r="22" fill="currentColor" opacity="0.12" />
+      <path
+        d="M24 10c-4 4-6 8-6 12a6 6 0 0 0 12 0c0-4-2-8-6-12Z"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <circle cx="24" cy="26" r="2.5" fill="currentColor" />
+      <path
+        d="M18 34h12M20 38h8"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function IconSpecializations({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
+      <circle cx="24" cy="24" r="22" fill="currentColor" opacity="0.12" />
+      <path
+        d="M24 12v8M24 28v8M12 24h8M28 24h8M15 15l6 6M27 27l6 6M33 15l-6 6M21 27l-6 6"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function IconPathwayHigher({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
+      <circle cx="24" cy="24" r="22" fill="currentColor" opacity="0.12" />
+      <path d="M14 34h6v-6h8v6h6" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <circle cx="24" cy="16" r="6" stroke="currentColor" strokeWidth="2" />
+      <path
+        d="M18 24h12M20 20h8M20 28h8"
+        stroke="currentColor"
+        strokeWidth="1.4"
         strokeLinecap="round"
       />
     </svg>
@@ -126,13 +163,58 @@ function IconCareer({ className }: { className?: string }) {
 }
 
 const advantages = [
-  { title: "MBA 4.0", Icon: IconMba40 },
-  { title: "Outcome-Based Education", Icon: IconOutcome },
-  { title: "Global Exposure", Icon: IconGlobe },
-  { title: "Research Excellence", Icon: IconResearch },
-  { title: "Industry Integration", Icon: IconIndustry },
-  { title: "Proven Career Success", Icon: IconCareer },
+  {
+    title: "World-Class Faculty Excellence",
+    body: "Learn from faculty who have developed 5,000+ case studies purchased by top institutions including MIT, Harvard, McKinsey, and KPMG across 110 nations.",
+    Icon: IconFaculty,
+  },
+  {
+    title: "Flexible Credit System",
+    body: "Choose from a diverse range of credit courses that facilitate cross-functional learning and allow you to customize your educational journey.",
+    Icon: IconFlexibleCredit,
+  },
+  {
+    title: "Global Exposure",
+    body: "Participate in our 5-week study abroad program at Amity campuses in London, New York, Dubai, or Singapore.",
+    Icon: IconGlobeExposure,
+  },
+  {
+    title: "Personalized Career Counseling",
+    body: "Receive expert guidance from dedicated faculty mentors to help you choose and navigate the right career path.",
+    Icon: IconCareerCounsel,
+  },
+  {
+    title: "Experiential Learning",
+    body: "Engage with live projects, case studies, consulting assignments, and collaborative learning experiences that bridge theory and practice.",
+    Icon: IconExperiential,
+  },
+  {
+    title: "Extensive Industry Interaction",
+    body: "Benefit from over 2,000 webinars conducted with industry leaders, along with regular guest lectures, workshops, and corporate visits.",
+    Icon: IconIndustrySpeaker,
+  },
+  {
+    title: "Amity Innovation Incubator",
+    body: "Turn your entrepreneurial dreams into reality with dedicated support and mentorship for startup ventures.",
+    Icon: IconIncubator,
+  },
+  {
+    title: "Diverse Specializations",
+    body: "Select from a wide range of specializations, from conventional disciplines to future-focused areas like Business Analytics and Digital Marketing.",
+    Icon: IconSpecializations,
+  },
+  {
+    title: "Pathway to Higher Education",
+    body: "Leverage the Amity advantage for seamless progression to advanced programs at Amity campuses worldwide.",
+    Icon: IconPathwayHigher,
+  },
 ] as const;
+
+function advantageTileVariant(i: number): "light" | "accent" {
+  const row = Math.floor(i / 3);
+  const col = i % 3;
+  return (row + col) % 2 === 1 ? "accent" : "light";
+}
 
 export function AboutAmity() {
   return (
@@ -146,10 +228,10 @@ export function AboutAmity() {
       >
         <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-accent/15 blur-3xl" />
         <div className="absolute -right-20 top-1/3 h-80 w-80 rounded-full bg-brand/[0.06] blur-3xl" />
-        <div className="absolute bottom-0 left-1/2 h-px w-[min(100%,72rem)] -translate-x-1/2 bg-gradient-to-r from-transparent via-brand/10 to-transparent" />
+        <div className="absolute bottom-0 left-1/2 h-px w-[min(100%,90rem)] -translate-x-1/2 bg-gradient-to-r from-transparent via-brand/10 to-transparent" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="page-container relative">
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-brand/10 bg-surface/90 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-brand/75 shadow-sm backdrop-blur-sm">
@@ -164,17 +246,16 @@ export function AboutAmity() {
             </h2>
             <div className="mt-4 space-y-3 border-l-2 border-accent/70 pl-4 text-[0.95rem] leading-snug text-muted sm:text-base sm:leading-relaxed">
               <p>
-                <strong className="font-bold text-brand">
-                  Amity Global Business School (AGBS) Pune
-                </strong>{" "}
-                is part of Amity’s national network of business schools known for
-                contemporary curriculum, experienced faculty, and a campus culture that
-                balances academic rigour with professional readiness.
+                Amity Pune is a well-renowned Business School, located in the heart of Pune
+                city. At Amity Pune our students tend to acquire in-depth knowledge from our
+                pool of seasoned faculty members; alongside special guest lectures, delivered
+                by the corporate blue-chips, during interactive discussions with our students.
+                Our management training module generally revolves around recent case studies.
               </p>
               <p>
                 Our programmes —{" "}
-                <strong className="text-brand">BBA with GPBA (3 years)</strong> and{" "}
-                <strong className="text-brand">MBA with PGPM (2 years)</strong> — connect
+                <strong className="text-brand">GPBA + BBA (3 years)</strong> and{" "}
+                <strong className="text-brand">PGPM + MBA (2 years)</strong> — connect
                 classroom learning to what employers expect from day one, with mentorship,
                 corporate interactions, and placement support across consulting, finance,
                 marketing, HR, and operations.
@@ -203,10 +284,10 @@ export function AboutAmity() {
               </div>
               <div className="relative z-[1] flex flex-wrap items-center justify-center gap-2 px-3 pb-3 pt-1.5 sm:gap-2.5 sm:px-4 sm:pb-4">
                 <span className="rounded-full border border-brand/10 bg-surface/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-brand shadow-sm backdrop-blur-sm sm:text-xs">
-                  BBA + GPBA
+                  GPBA + BBA
                 </span>
                 <span className="rounded-full border border-brand/10 bg-surface/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-brand shadow-sm backdrop-blur-sm sm:text-xs">
-                  MBA + PGPM
+                  PGPM + MBA
                 </span>
                 <span className="rounded-full bg-brand px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-accent shadow-sm sm:text-xs">
                   Pune campus
@@ -228,55 +309,47 @@ export function AboutAmity() {
                 aria-hidden
               />
 
-              <div className="relative flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <h3 className="text-balance text-xl font-bold tracking-tight text-brand sm:text-2xl">
-                    The Amity Pune advantage
-                  </h3>
-                </div>
+              <div className="relative space-y-2">
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted">
+                  The Amity Pune advantage
+                </p>
+                <h3 className="text-balance text-xl font-bold tracking-tight text-brand sm:text-2xl lg:text-3xl">
+                  Why choose Amity Pune?
+                </h3>
               </div>
 
               <ul
-                className="mt-5 grid list-none grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3 lg:gap-3"
+                className="mt-6 grid list-none grid-cols-1 items-stretch gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-4"
                 role="list"
               >
                 {advantages.map((item, i) => {
                   const Icon = item.Icon;
-                  const isFirst = i === 0;
+                  const variant = advantageTileVariant(i);
                   return (
-                    <li key={item.title}>
-                      <Reveal delay={0.05 + i * 0.025}>
+                    <li key={item.title} className="h-full min-h-0">
+                      <Reveal
+                        delay={0.04 + i * 0.02}
+                        className="block h-full min-h-0"
+                      >
                         <article
                           className={[
-                            "group relative flex min-h-0 items-center gap-3 rounded-[1.15rem] px-3.5 py-2.5 transition duration-300 sm:gap-3.5 sm:rounded-[1.25rem] sm:px-4 sm:py-3",
-                            "bg-gradient-to-br from-mist/45 via-surface/70 to-mist/25",
-                            "shadow-[0_1px_0_rgba(255,255,255,0.75)_inset]",
-                            "ring-1 ring-brand/[0.04]",
-                            "hover:from-mist/60 hover:via-surface hover:to-mist/35 hover:shadow-[0_14px_36px_-22px_rgba(10,35,66,0.18)] hover:ring-brand/[0.07]",
-                            isFirst
-                              ? "ring-accent/25 sm:ring-accent/30"
-                              : "",
+                            "flex h-full min-h-0 flex-col gap-3 rounded-2xl border border-brand/[0.08] p-5 shadow-sm ring-1 ring-brand/[0.03] transition duration-200 sm:p-6",
+                            "hover:border-brand/15 hover:shadow-md",
+                            variant === "accent"
+                              ? "bg-accent/10"
+                              : "bg-surface",
                           ].join(" ")}
                         >
-                          <div
-                            className={[
-                              "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand-soft text-accent sm:h-10 sm:w-10",
-                              isFirst
-                                ? "shadow-md shadow-accent/15 ring-2 ring-accent/35 ring-offset-1 ring-offset-mist"
-                                : "shadow-sm ring-1 ring-black/[0.03]",
-                            ].join(" ")}
-                          >
-                            <Icon className="h-[1.2rem] w-[1.2rem] sm:h-[1.35rem] sm:w-[1.35rem]" />
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-soft text-accent shadow-sm ring-1 ring-black/[0.04]">
+                            <Icon className="h-7 w-7" />
                           </div>
-                          <h4 className="min-w-0 flex-1 text-left text-[0.9375rem] font-bold leading-snug text-brand sm:text-base">
+                          <h4 className="shrink-0 text-base font-bold leading-snug text-brand sm:text-lg">
                             {item.title}
                           </h4>
-                          <span
-                            className="shrink-0 tabular-nums text-[10px] font-semibold text-brand/25 transition group-hover:text-brand/40 sm:text-[11px]"
-                            aria-hidden
-                          >
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
+                          <div className="h-px w-10 shrink-0 bg-accent/60" aria-hidden />
+                          <p className="min-h-0 flex-1 text-sm leading-relaxed text-muted sm:text-[0.9375rem]">
+                            {item.body}
+                          </p>
                         </article>
                       </Reveal>
                     </li>

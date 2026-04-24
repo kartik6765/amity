@@ -12,7 +12,7 @@ export function Events() {
       id="events"
       className="border-b border-brand/[0.08] bg-gradient-to-b from-background via-mist/25 to-accent/12 py-14 sm:py-16"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="page-container">
         <Reveal>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">
             Events

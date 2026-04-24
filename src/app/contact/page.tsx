@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
 import { SiteFooter } from "@/components/site-footer";
+import {
+  SITE_ADDRESS_LINES,
+  SITE_ADDRESS_MAPS_URL,
+  SITE_EMAIL,
+  SITE_PHONES,
+} from "@/lib/site-contact";
 import ContactEnquiryForm from "./ui/contact-enquiry-form";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Amity Global Business School Pune for admissions enquiries, programmes, scholarships, and counselling.",
+    "Contact Amity Global Business School Pune for GPBA + BBA and PGPM + MBA admissions, scholarships, and counselling.",
 };
 
 export default function ContactPage() {
@@ -15,7 +21,7 @@ export default function ContactPage() {
       <Navbar />
       <main className="flex-1">
         <section className="border-b border-brand/[0.08] bg-gradient-to-b from-background via-mist/25 to-surface py-14 sm:py-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="page-container">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">
               Contact
             </p>
@@ -32,13 +38,16 @@ export default function ContactPage() {
               <div className="grid gap-6">
                 <div className="rounded-2xl border border-brand/10 bg-surface p-6 shadow-sm ring-1 ring-brand/[0.04]">
                   <h2 className="text-lg font-bold text-brand">Phone</h2>
-                  <div className="mt-4 space-y-2 text-sm text-muted">
-                    <a className="block hover:text-brand" href="tel:+919205316560">
-                      +91 92053 16560
-                    </a>
-                    <a className="block hover:text-brand" href="tel:+917219000919">
-                      +91 72190 00919
-                    </a>
+                  <div className="mt-4 space-y-3 text-sm text-muted">
+                    {SITE_PHONES.map((p) => (
+                      <a
+                        key={p.tel}
+                        className="block font-medium text-brand hover:underline"
+                        href={`tel:${p.tel}`}
+                      >
+                        {p.display}
+                      </a>
+                    ))}
                   </div>
                 </div>
 
@@ -46,41 +55,34 @@ export default function ContactPage() {
                   <h2 className="text-lg font-bold text-brand">Email</h2>
                   <div className="mt-4 space-y-2 text-sm text-muted">
                     <a
-                      className="block hover:text-brand"
-                      href="mailto:info@pun.amity.edu"
+                      className="block font-medium text-brand hover:underline"
+                      href={`mailto:${SITE_EMAIL}`}
                     >
-                      info@pun.amity.edu
+                      {SITE_EMAIL}
                     </a>
                   </div>
                 </div>
 
                 <div className="rounded-2xl border border-brand/10 bg-surface p-6 shadow-sm ring-1 ring-brand/[0.04]">
-                  <h2 className="text-lg font-bold text-brand">Online</h2>
-                  <div className="mt-4 space-y-2 text-sm text-muted">
-                    <a
-                      className="block hover:text-brand"
-                      href="https://pune.agbs.in/"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      pune.agbs.in
-                    </a>
-                    <a
-                      className="block hover:text-brand"
-                      href="https://agbs.in/lp/Pune/"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      agbs.in/lp/Pune
-                    </a>
-                  </div>
+                  <h2 className="text-lg font-bold text-brand">Address</h2>
+                  <a href={SITE_ADDRESS_MAPS_URL}>
+                  <address className="mt-4 not-italic text-sm leading-relaxed text-muted">
+                    {SITE_ADDRESS_LINES.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </address>
+                  </a>
+                 
                 </div>
               </div>
 
               <div className="rounded-2xl border border-brand/10 bg-surface p-6 shadow-sm ring-1 ring-brand/[0.04]">
                 <h2 className="text-lg font-bold text-brand">Enquiry form</h2>
                 <p className="mt-2 text-sm text-muted">
-                  Submit your details and our team will contact you shortly.
+                Submit the enquiry form to request a callback
+
                 </p>
                 <div className="mt-5">
                   <ContactEnquiryForm />

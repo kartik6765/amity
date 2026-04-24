@@ -49,7 +49,7 @@ export function Recruiters() {
       id="recruiters"
       className="border-b border-brand/[0.08] bg-gradient-to-b from-background via-mist/35 to-mist/60 py-14 sm:py-16"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="page-container">
         <Reveal>
           <h2 className="text-left text-2xl font-bold text-brand sm:text-3xl">
             Top recruiters

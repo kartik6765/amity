@@ -6,39 +6,38 @@ import { Reveal } from "./reveal";
 const items = [
   {
     quote:
-      "I truly experienced significant growth at Amity Pune. The faculty believed in my potential, and my peers and I created lasting memories through events and learning together.",
-    name: "Gargie Dsouza",
-    role: "Faculty of Management Studies (FMS) — Delhi",
-    image: "/testimonials/gargie.png",
+      "It's been a truly rewarding journey completing my MBA at AGBS Pune. Despite coming from a non-finance background, I got placed in a core finance company thanks to the constant support from the faculty and the excellent efforts of our placement coordinator. The college provided me with the right opportunities, guidance, and confidence to pursue my goals. I'm truly grateful for this transformative journey.",
+    name: "Devendra Khutwad",
+    role: "MBA Batch 2024–26",
+    image: "/testimonials/devendra-khutwad.png",
   },
   {
     quote:
-      "I am incredibly grateful for my experience at Amity Pune, where my MBA shaped my career. I owe a lot to the campus placement ecosystem and the mentoring along the way.",
-    name: "Monica Sahu",
-    role: "Quadrant Knowledge Solutions",
-    image: "/testimonials/monica.png",
+      "Specializing in Finance, I experienced a curriculum that blended theory with real-world exposure. Hands-on projects, dynamic teaching methods, and certification courses like Financial Modelling and Investment Analysis sharpened my skills and industry readiness. Amity's collaborative culture and modern infrastructure kept me motivated throughout. Today, at Hyster-Yale, I confidently apply the core strategies and analytical thinking developed during my MBA. Grateful to Amity for turning ambition into achievement.",
+    name: "Poornima Vyas",
+    role: "MBA Batch 2024–26",
+    image: "/testimonials/poornima-vyas.png",
   },
   {
     quote:
-      "I attribute much of my success to the strong foundation from my undergraduate years at Amity Pune. The curriculum and faculty prepared me to face challenges at IIM.",
-    name: "Vishakha Jitendra Jain",
-    role: "Indian Institute of Management (IIM) Kashipur",
-    image: "/testimonials/vishakha.png",
+      "My experience at Amity Global Business School Pune has been one of my best decisions that I have taken. Institute is open to various cultural programmes, inter college fests, sports events, various forums, club and much more. Which gives me a great exposure to outside world. The best part of Amity is that they focus a lot on practical knowledge compared to theoretical knowledge. This helps us develop and improve our managerial skills as well our personality. It offers various management courses and has highly knowledgeable and experienced teaching faculty who are always there to guide and help whenever needed.",
+    name: "Pratiksha Shankar",
+    role: "BBA Batch 2023–26",
+    image: "/testimonials/pratiksha-shankar.png",
   },
   {
     quote:
-      "My time at Amity was truly about evolution, and I’m grateful for the support and learning environment that helped shape my journey.",
-    name: "Cynthia Yohan Sadaphule",
-    role: "National Health Service, UK",
-    image: "/testimonials/cynthia.png",
+      "I feel truly privileged to be an Amitian. It's been only 1 Year but it already feels like home. The faculty members and staff are very homely and helpful. There are lot of cultural events, sports events, forums, and various other activities which enhance my social skills apart from gaining theoretical knowledge. It's a great way of learning managerial skills and leadership skills being on the field.",
+    name: "Biaas Das",
+    role: "BBA Batch 2023–26",
+    image: "/testimonials/biaas-das.png",
   },
 ] as const;
 
-type Slide = (typeof items)[number];
-
 export function Testimonials() {
-  const slides = useMemo(() => items, []);
-  const [index, setIndex] = useState(0); // start index of the visible window
+  const slides = useMemo(() => [...items], []);
+  const n = slides.length;
+  const [windowStart, setWindowStart] = useState(0);
   const [perView, setPerView] = useState(3);
 
   useEffect(() => {
@@ -52,45 +51,35 @@ export function Testimonials() {
   }, []);
 
   useEffect(() => {
-    // Keep index valid when perView changes
-    const maxIndex = Math.max(0, slides.length - perView);
-    setIndex((i) => Math.min(i, maxIndex));
-  }, [perView, slides.length]);
-
-  useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => {
-      const maxIndex = Math.max(0, slides.length - perView);
-      setIndex((i) => (i >= maxIndex ? 0 : i + 1));
-    }, 5500);
+      setWindowStart((s) => (s + 1) % n);
+    }, 4500);
     return () => window.clearInterval(id);
-  }, [slides.length, perView]);
+  }, [n]);
 
   function prev() {
-    const maxIndex = Math.max(0, slides.length - perView);
-    setIndex((i) => (i <= 0 ? maxIndex : i - 1));
+    setWindowStart((s) => (s - 1 + n) % n);
   }
 
   function next() {
-    const maxIndex = Math.max(0, slides.length - perView);
-    setIndex((i) => (i >= maxIndex ? 0 : i + 1));
+    setWindowStart((s) => (s + 1) % n);
   }
 
-  const maxIndex = Math.max(0, slides.length - perView);
-  const dots = Array.from({ length: maxIndex + 1 }, (_, i) => i);
+  const dots = Array.from({ length: n }, (_, i) => i);
 
   return (
     <section
       id="testimonials"
       className="border-b border-brand/[0.08] bg-gradient-to-b from-mist/50 via-surface to-background py-14 sm:py-16"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="page-container">
         <Reveal>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">
-            Student testimonials
+            Amity Global Business School, Pune
           </p>
           <h2 className="mt-3 text-2xl font-bold text-brand sm:text-3xl">
-            Voices from Amitians — outcomes shaped by mentorship and rigour
+            Student <span className="font-extrabold">Success Stories</span>
           </h2>
         </Reveal>
 
@@ -105,7 +94,7 @@ export function Testimonials() {
                 <button
                   type="button"
                   onClick={prev}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-brand/15 bg-background text-brand transition hover:border-brand/30"
+                  className="inline-flex h-11 min-h-11 w-11 min-w-11 items-center justify-center rounded-full border border-brand/15 bg-background text-lg leading-none text-brand transition hover:border-brand/30"
                   aria-label="Previous testimonial"
                 >
                   ‹
@@ -113,7 +102,7 @@ export function Testimonials() {
                 <button
                   type="button"
                   onClick={next}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-brand/15 bg-background text-brand transition hover:border-brand/30"
+                  className="inline-flex h-11 min-h-11 w-11 min-w-11 items-center justify-center rounded-full border border-brand/15 bg-background text-lg leading-none text-brand transition hover:border-brand/30"
                   aria-label="Next testimonial"
                 >
                   ›
@@ -123,42 +112,40 @@ export function Testimonials() {
 
             <div className="p-5 sm:p-7">
               <div className="overflow-hidden">
-                <div
-                  className="flex transition-transform duration-500 ease-out"
-                  style={{
-                    transform: `translateX(-${index * (100 / perView)}%)`,
-                  }}
-                >
-                  {slides.map((t) => (
-                    <div
-                      key={t.name}
-                      className="shrink-0 px-2"
-                      style={{ width: `${100 / perView}%` }}
-                    >
-                      <figure className="h-full rounded-2xl border border-brand/10 bg-gradient-to-b from-background to-surface p-5 shadow-sm sm:p-6">
-                        <div className="mb-4 flex items-center gap-3">
-                          <img
-                            src={t.image}
-                            alt={t.name}
-                            className="h-11 w-11 rounded-xl object-cover ring-1 ring-brand/10"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                          <div className="min-w-0">
-                            <p className="truncate text-sm font-bold text-brand">
-                              {t.name}
-                            </p>
-                            <p className="truncate text-xs text-muted">
-                              {t.role}
-                            </p>
+                <div key={windowStart} className="flex">
+                  {Array.from({ length: perView }, (_, k) => {
+                    const t = slides[(windowStart + k) % n]!;
+                    return (
+                      <div
+                        key={`${windowStart}-${k}-${t.name}`}
+                        className="shrink-0 px-2"
+                        style={{ width: `${100 / perView}%` }}
+                      >
+                        <figure className="flex h-full min-h-0 flex-col rounded-2xl border border-brand/10 bg-gradient-to-b from-background to-surface p-5 shadow-sm sm:p-6">
+                          <div className="mb-4 flex shrink-0 items-center gap-3">
+                            <img
+                              src={t.image}
+                              alt={t.name}
+                              className="h-14 w-14 shrink-0 rounded-full object-cover object-top ring-2 ring-brand/10"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                            <div className="min-w-0">
+                              <p className="truncate text-sm font-bold text-brand">
+                                {t.name}
+                              </p>
+                              <p className="truncate text-xs text-muted">
+                                {t.role}
+                              </p>
+                            </div>
                           </div>
-                        </div>
-                        <blockquote className="text-sm leading-relaxed text-muted">
-                          “{t.quote}”
-                        </blockquote>
-                      </figure>
-                    </div>
-                  ))}
+                          <blockquote className="min-h-0 flex-1 text-sm leading-relaxed text-muted">
+                            “{t.quote}”
+                          </blockquote>
+                        </figure>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -167,14 +154,18 @@ export function Testimonials() {
                   <button
                     key={d}
                     type="button"
-                    onClick={() => setIndex(d)}
-                    className={`h-2.5 w-2.5 rounded-full transition ${
-                      d === index
-                        ? "bg-accent shadow-[0_0_0_4px_rgba(244,196,48,0.25)]"
-                        : "bg-brand/15 hover:bg-brand/25"
-                    }`}
-                    aria-label={`Go to testimonial set ${d + 1}`}
-                  />
+                    onClick={() => setWindowStart(d)}
+                    className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-full p-1 transition"
+                    aria-label={`Show testimonial window ${d + 1} of ${n}`}
+                  >
+                    <span
+                      className={`block h-2.5 w-2.5 rounded-full transition ${
+                        d === windowStart
+                          ? "bg-accent shadow-[0_0_0_4px_rgba(244,196,48,0.25)]"
+                          : "bg-brand/15 hover:bg-brand/25"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
             </div>

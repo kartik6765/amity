@@ -2,22 +2,22 @@ import { Reveal } from "./reveal";
 
 const programmes = [
   {
-    name: "BBA + GPBA",
+    name: "GPBA + BBA",
     duration: "3 Years",
     highlights: [
-      "HR / Finance / Entrepreneurship / IB (Transportation & Logistics) / IT — specialisation pathways",
+      "Marketing  / Human Resource / Finance / Family Business & Entrepreneurship / International Business /  Logistics / Information Technology / Business Intelligence & Data Analytics / Digital Marketing",
       "Eligibility: 10+2 (min. 50%)",
-      "Selection: qualifying exam performance, English essay, and interview",
+      "Selection: Essay Writing + Interview",
     ],
     id: "bba-gpba",
   },
   {
-    name: "MBA + PGPM",
+    name: "PGPM + MBA",
     duration: "2 Years",
     highlights: [
-      "HR / Finance / Entrepreneurship / IB (Transportation & Logistics) / IT (Production & Operations Management)",
+      "Marketing / Digital Marketing / Human Resource / Finance / Entrepreneurship /International Business / Transportation & Logistics / Information Technology / Production & Operations Management / Business Intelligence & Data Analytics / Operations & Supply Chain Management",
       "Eligibility: Graduation (min. 50%) with Class XII (min. 50%)",
-      "Selection: qualifying exam performance, English essay, and interview",
+      "Selection: Essay Writing + Interview",
     ],
     id: "mba-pgpm",
   },
@@ -29,7 +29,7 @@ export function Programmes() {
       id="programs"
       className="border-b border-brand/[0.08] bg-gradient-to-b from-mist via-surface to-background py-14 sm:py-16"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="page-container">
         <Reveal>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">
             Programmes offered

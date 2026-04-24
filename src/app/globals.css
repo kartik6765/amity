@@ -31,12 +31,36 @@
   --color-mist-deep: var(--mist-deep);
 }
 
+/* Wider than Tailwind max-w-6xl (72rem) — less empty space on large / 100% zoom */
+.page-container {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: min(100%, 90rem);
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 640px) {
+  .page-container {
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+@media (min-width: 1024px) {
+  .page-container {
+    padding-left: max(2rem, env(safe-area-inset-left, 0px));
+    padding-right: max(2rem, env(safe-area-inset-right, 0px));
+  }
+}
+
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   min-height: 100%;
+  overflow-x: clip;
   color: var(--foreground);
   font-family: "Times New Roman", Times, serif;
   background-color: var(--canvas);
@@ -189,4 +213,9 @@ body {
     animation: none;
     transform: none;
   }
+}
+
+/* Next.js dev-only floating control; absent in production */
+#devtools-indicator {
+  display: none !important;
 }

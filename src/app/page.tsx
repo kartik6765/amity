@@ -19,9 +19,9 @@ export default function Home() {
         <Programmes />
         <Scholarship />
         <Recruiters />
-        <IndustryVisits />
+        {/* <IndustryVisits /> */}
         <Testimonials />
-        <Events />
+        {/* <Events /> */}
       </main>
       <SiteFooter />
     </>

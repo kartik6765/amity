@@ -51,7 +51,7 @@ export function IndustryVisits() {
       id="visits"
       className="border-b border-brand/[0.08] bg-gradient-to-b from-surface via-mist/40 to-background py-14 sm:py-16"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="page-container">
         <Reveal>
           <div className="max-w-3xl">
             

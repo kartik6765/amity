@@ -1,5 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0a2342",
+};
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -11,7 +17,7 @@ const organizationJsonLd = {
   alternateName: "Amity Pune",
   url: siteUrl,
   description:
-    "Amity Global Business School Pune offers industry-oriented BBA+GDBA and MBA+PGPM programmes with global exposure, placements support, and admissions guidance.",
+    "Amity Global Business School Pune offers industry-oriented GPBA + BBA and PGPM + MBA programmes with global exposure, placements support, and admissions guidance.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Pune",
@@ -28,16 +34,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default:
-      "Amity Global Business School Pune | BBA+GDBA & MBA+PGPM Admissions",
+      "Amity Global Business School Pune | GPBA + BBA & PGPM + MBA Admissions",
     template: "%s | Amity Pune",
   },
   description:
-    "Explore admissions at Amity Pune: BBA+GDBA (3 years) and MBA+PGPM (2 years), industry-led curriculum, placements support, global study abroad options, and up to 100% scholarship opportunities.",
+    "Explore admissions at Amity Pune: GPBA + BBA (3 years) and PGPM + MBA (2 years), industry-led curriculum, placements support, global study abroad options, and up to 100% scholarship opportunities.",
   keywords: [
     "Amity Pune",
     "Amity Global Business School Pune",
-    "BBA GDBA Pune",
-    "MBA PGPM Pune",
+    "GPBA BBA Pune",
+    "PGPM MBA Pune",
     "business school Pune",
     "management admissions Pune",
     "Amity placements",
@@ -58,15 +64,15 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteUrl,
     siteName: "Amity Global Business School Pune",
-    title: "Amity Pune | BBA+GDBA & MBA+PGPM Admissions",
+    title: "Amity Pune | GPBA + BBA & PGPM + MBA Admissions",
     description:
-      "Lead-focused admissions microsite for Amity Global Business School Pune — programmes, placements, industry visits, and enquiry form.",
+      "Lead-focused admissions microsite for Amity Pune — GPBA + BBA, PGPM + MBA, placements, industry visits, and enquiry form.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Amity Pune | Admissions & Programmes",
     description:
-      "Apply for BBA+GDBA or MBA+PGPM at Amity Pune. Scholarships, placements, and global exposure.",
+      "Apply for GPBA + BBA or PGPM + MBA at Amity Pune. Scholarships, placements, and global exposure.",
   },
   alternates: {
     canonical: "/",
@@ -90,7 +96,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="flex min-h-full flex-col text-brand antialiased"
+        className="flex min-h-full flex-col text-base text-brand antialiased"
         suppressHydrationWarning
       >
         {children}

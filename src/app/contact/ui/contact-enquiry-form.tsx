@@ -1,6 +1,9 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
+import { FormRecaptcha, type FormRecaptchaRef } from "@/components/form-recaptcha";
+import { RECAPTCHA_ENABLED } from "@/lib/captcha";
+import { isEnquiryConfigured, submitEnquiry } from "@/lib/submit-enquiry";
 
 const programs = ["GPBA + BBA (3 Years)", "PGPM + MBA (2 Years)"] as const;
 
@@ -9,42 +12,57 @@ export default function ContactEnquiryForm() {
     "idle",
   );
   const [message, setMessage] = useState("");
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const captchaRef = useRef<FormRecaptchaRef>(null);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const fd = new FormData(form);
-    const payload = {
-      name: String(fd.get("name") ?? ""),
-      mobile: String(fd.get("mobile") ?? ""),
-      email: String(fd.get("email") ?? ""),
-      program: String(fd.get("program") ?? ""),
-      middleName: String(fd.get("middleName") ?? ""),
-    };
+
+    if (RECAPTCHA_ENABLED && !captchaToken) {
+      setStatus("error");
+      setMessage("Please tick “I’m not a robot” above.");
+      return;
+    }
 
     setStatus("loading");
     setMessage("");
 
-    try {
-      const res = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
+    if (!isEnquiryConfigured()) {
+      setStatus("error");
+      setMessage(
+        "Enquiry is not configured. Set EmailJS env vars or NEXT_PUBLIC_LEAD_SUBMIT_URL.",
+      );
+      return;
+    }
 
-      if (!res.ok || !data.ok) {
-        setStatus("error");
-        setMessage(data.error ?? "Something went wrong. Please try again.");
-        return;
-      }
+    try {
+      await submitEnquiry(
+        {
+          name: String(fd.get("name") ?? ""),
+          mobile: String(fd.get("mobile") ?? ""),
+          email: String(fd.get("email") ?? ""),
+          program: String(fd.get("program") ?? ""),
+          middleName: String(fd.get("middleName") ?? ""),
+          recaptchaToken: RECAPTCHA_ENABLED ? (captchaToken ?? "") : "",
+        },
+        "contact",
+      );
 
       setStatus("success");
       setMessage("Thank you — our admissions team will contact you shortly.");
       form.reset();
-    } catch {
+      captchaRef.current?.reset();
+    } catch (e) {
       setStatus("error");
-      setMessage("Network error. Please check your connection and retry.");
+      setMessage(
+        e instanceof Error && e.message === "NOT_CONFIGURED"
+          ? "Enquiry is not configured. Set EmailJS or lead URL in environment."
+          : e instanceof Error && e.message
+            ? e.message
+            : "Network error. Please try again.",
+      );
     }
   }
 
@@ -87,7 +105,7 @@ export default function ContactEnquiryForm() {
           name="email"
           type="email"
           required
-          placeholder="you@example.com"
+          placeholder="name@email.com"
           className="input-base mt-1"
         />
       </label>
@@ -105,6 +123,16 @@ export default function ContactEnquiryForm() {
           ))}
         </select>
       </label>
+
+      <div className="w-full border-brand/10 py-2.5 pl-2 pr-2 sm:py-3 sm:pl-3 sm:pr-3">
+     
+        <FormRecaptcha
+          ref={captchaRef}
+          onToken={setCaptchaToken}
+          size="normal"
+          align="left"
+        />
+      </div>
 
       <button
         type="submit"

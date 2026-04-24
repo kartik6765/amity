@@ -6,11 +6,19 @@ import { useEffect, useState } from "react";
 
 const links = [
   { href: "#about", label: "About" },
-  { href: "#bba-gpba", label: "BBA + GPBA" },
-  { href: "#mba-pgpm", label: "MBA + PGPM" },
-  { href: "#visits", label: "Industry Visits" },
+  { href: "#bba-gpba", label: "GPBA + BBA" },
+  { href: "#mba-pgpm", label: "PGPM + MBA" },
+  // { href: "#visits", label: "Industry Visits" },
   { href: "#testimonials", label: "Testimonials" },
-];
+  { href: "/scholarship/", label: "Scholarship" },
+] as const;
+
+function linkHref(
+  item: (typeof links)[number],
+  base: string,
+) {
+  return item.href.startsWith("/") ? item.href : `${base}${item.href}`;
+}
 
 export function Navbar() {
   const pathname = usePathname();
@@ -33,22 +41,22 @@ export function Navbar() {
           : "border-transparent bg-surface/88 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <Link href="/" className="shrink-0">
+      <div className="page-container flex items-center justify-between gap-3 py-3.5 md:py-4">
+        <Link href="/" className="min-w-0 shrink">
           <img
             src="/logo-amity-pune.png"
             alt="Amity Global Business School Pune"
             width={3000}
             height={381}
-            className="max-h-9 w-auto"
+            className="max-h-10 w-auto max-w-[min(100%,13.5rem)] object-contain object-left sm:max-h-11 sm:max-w-[17rem] md:max-w-none"
           />
         </Link>
 
-        <div className="hidden items-center gap-6 text-sm font-semibold tracking-wide text-brand md:flex">
+        <div className="hidden items-center gap-5 text-base font-semibold tracking-wide text-brand lg:gap-6 xl:gap-7 md:flex">
           {links.map((l) => (
             <Link
               key={l.href}
-              href={`${base}${l.href}`}
+              href={linkHref(l, base)}
               className="transition-colors hover:text-brand-soft"
             >
               {l.label}
@@ -57,12 +65,15 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Link href="/contact" className="btn-accent hidden px-4 py-2 text-xs md:inline">
+          <Link
+            href="/contact/"
+            className="btn-accent hidden px-5 py-2.5 text-sm md:inline"
+          >
             Contact
           </Link>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand/15 text-brand md:hidden"
+            className="inline-flex h-12 min-h-12 w-12 min-w-12 shrink-0 items-center justify-center rounded-full border border-brand/15 text-base text-brand md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
@@ -98,25 +109,27 @@ export function Navbar() {
             : "pointer-events-none max-h-0 overflow-hidden opacity-0"
         }`}
       >
-        <div className="flex flex-col gap-1 px-4 py-3 text-base font-semibold">
+        <div
+          className="flex flex-col gap-0.5 px-[max(1rem,env(safe-area-inset-left))] py-3 pr-[max(1rem,env(safe-area-inset-right))] text-[1.05rem] font-semibold"
+        >
           {links.map((l) => (
             <Link
               key={l.href}
-              href={`${base}${l.href}`}
-              className="rounded-lg px-2 py-2 text-brand hover:bg-background"
+              href={linkHref(l, base)}
+              className="rounded-lg px-2 py-3.5 text-brand hover:bg-background active:bg-background"
               onClick={() => setOpen(false)}
             >
               {l.label}
             </Link>
           ))}
           <Link
-            href="/contact"
-            className="btn-accent mt-2 px-4 py-3 text-center text-sm"
+            href="/contact/"
+            className="btn-accent mt-2 px-4 py-3.5 text-center text-base"
             onClick={() => setOpen(false)}
           >
             Contact
           </Link>
-          <p className="mt-2 rounded-lg bg-accent/20 px-3 py-2 text-center text-xs font-bold uppercase tracking-wide text-brand">
+          <p className="mt-2 rounded-lg bg-accent/20 px-3 py-2.5 text-center text-sm font-bold uppercase tracking-wide text-brand">
             Up to 100% Scholarship
           </p>
         </div>
