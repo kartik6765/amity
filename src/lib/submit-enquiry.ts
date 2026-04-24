@@ -33,7 +33,7 @@ const templateParams = (p: EnquiryFields, formSource: "home" | "contact") => ({
     `Phone: ${p.mobile}`,
     `Email: ${p.email}`,
     `Programme: ${p.program}`,
-    `Source: ${formSource === "home" ? "Home" : "Contact"}`,
+    `Source: ${formSource === "home" ? "Home Page Amity Pune" : "Contact Page Amity Pune"}`,
   ].join("\n"),
   reply_to: p.email,
   to_name: "Admissions",

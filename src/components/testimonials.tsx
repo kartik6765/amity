@@ -16,7 +16,7 @@ const items = [
       "Specializing in Finance, I experienced a curriculum that blended theory with real-world exposure. Hands-on projects, dynamic teaching methods, and certification courses like Financial Modelling and Investment Analysis sharpened my skills and industry readiness. Amity's collaborative culture and modern infrastructure kept me motivated throughout. Today, at Hyster-Yale, I confidently apply the core strategies and analytical thinking developed during my MBA. Grateful to Amity for turning ambition into achievement.",
     name: "Poornima Vyas",
     role: "MBA Batch 2024–26",
-    image: "/testimonials/poornima-vyas.png",
+    image: "/testimonials/biaas-das.png",
   },
   {
     quote:
@@ -30,7 +30,7 @@ const items = [
       "I feel truly privileged to be an Amitian. It's been only 1 Year but it already feels like home. The faculty members and staff are very homely and helpful. There are lot of cultural events, sports events, forums, and various other activities which enhance my social skills apart from gaining theoretical knowledge. It's a great way of learning managerial skills and leadership skills being on the field.",
     name: "Biaas Das",
     role: "BBA Batch 2023–26",
-    image: "/testimonials/biaas-das.png",
+    image: "/testimonials/poornima-vyas.png",
   },
 ] as const;
 
@@ -83,7 +83,7 @@ export function Testimonials() {
           </h2>
         </Reveal>
 
-        <Reveal delay={0.06}>
+        <Reveal delay={0.09}>
           <div className="mt-10 overflow-hidden rounded-2xl border border-brand/10 bg-surface shadow-sm ring-1 ring-brand/[0.04]">
             <div className="flex items-center justify-between gap-3 border-b border-brand/10 px-4 py-3 sm:px-6">
               <p className="text-sm font-bold text-brand sm:text-base">
